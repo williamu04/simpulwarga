@@ -1,6 +1,6 @@
 # Dokumentasi Penggunaan Asisten Kecerdasan Artifisial (AI)
 
-Sesuai Pasal 9 *Ketentuan Teknis dan Keamanan MAGMA API Hackathon 2026*, berikut adalah rincian penggunaan asisten AI dalam pengembangan proyek **SimpulWarga / SiagaLawu**:
+Sesuai Pasal 9 *Ketentuan Teknis dan Keamanan MAGMA API Hackathon 2026*, berikut adalah rincian penggunaan asisten AI dalam pengembangan proyek **SiagaLawu**:
 
 | Komponen / Asisten AI | Kegunaan dalam Pengembangan | Tanggung Jawab Tim |
 | --- | --- | --- |

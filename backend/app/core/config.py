@@ -7,7 +7,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
-    APP_NAME: str = "SimpulWarga - SiagaLawu EWS"
+    APP_NAME: str = "SiagaLawu EWS"
     APP_VERSION: str = "1.0.0"
 
     # PVMBG MAGMA Open API v2 credentials (Server-Side Only)

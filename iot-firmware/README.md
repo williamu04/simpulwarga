@@ -17,4 +17,4 @@ Direktori ini berisi kode perangkat keras **ESP32 Early Warning System (EWS)** u
 pip install paho-mqtt
 python3 virtual_node_cli.py
 ```
-Atau gunakan tab **Monitor IoT Virtual** langsung di antarmuka web SimpulWarga (terhubung via MQTT over WebSocket `/mqtt`).
+Atau gunakan tab **Node IoT** langsung di antarmuka web SiagaLawu (terhubung via MQTT over WebSocket `/mqtt`).

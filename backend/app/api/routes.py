@@ -1,4 +1,4 @@
-"""REST API & WebSocket routes for SimpulWarga / SiagaLawu."""
+"""REST API & WebSocket routes for SiagaLawu."""
 
 import logging
 from typing import Literal, Optional
@@ -48,7 +48,7 @@ class WhatsAppWebhookInbound(BaseModel):
 
 @router.get("/api/health")
 async def health_check():
-    return {"status": "ok", "service": "SimpulWarga - SiagaLawu EWS", "source": ATTRIBUTION_TEXT}
+    return {"status": "ok", "service": "SiagaLawu EWS", "source": ATTRIBUTION_TEXT}
 
 
 @router.get("/api/status/lawu")
@@ -274,16 +274,16 @@ async def whatsapp_webhook_adapter(request: Request, body: WhatsAppWebhookInboun
         reply = (
             f"{prefix}Status Gunung Lawu: {official.get('status_label')}\n"
             f"Rekomendasi: {official.get('recommendation')}\n"
-            f"Sumber: {ATTRIBUTION_TEXT} (Bukan kanal resmi PVMBG)"
+            f"{ATTRIBUTION_TEXT} • Bukan kanal resmi PVMBG"
         )
     elif cmd.startswith("/edukasi"):
         reply = "Tas Siaga Bencana: Masker N95, air 3L, makanan siap santap, KTP/KK kedap air, P3K, senter, jaket hangat."
     else:
         reply = (
-            "Halo dari SimpulWarga / SiagaLawu Bot! Kirim:\n"
+            "Halo dari SiagaLawu Bot! Kirim:\n"
             "- STATUS : cek status terkini Gunung Lawu\n"
             "- EDUKASI : panduan Tas Siaga Bencana\n"
-            "Atau buka Web GIS SiagaLawu untuk rute evakuasi terdekat."
+            "Atau buka peta SiagaLawu untuk rute evakuasi terdekat."
         )
     return {"to": body.sender, "reply": reply, "adapter": "whatsapp-open-webhook"}
 

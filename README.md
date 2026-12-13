@@ -1,11 +1,11 @@
-# SimpulWarga • SiagaLawu — Platform Peringatan Dini, Evakuasi Spasial, & Ketangguhan Desa Lereng Gunung Lawu
+# SiagaLawu — Platform Peringatan Dini, Evakuasi Spasial, & Ketangguhan Desa Lereng Gunung Lawu
 
 Dikembangkan oleh **Tim Semar Muda (Universitas Sebelas Maret)** untuk **MAGMA API Hackathon 2026** (PVMBG – Badan Geologi – Kementerian ESDM).
 
 ---
 
 ## 1. Deskripsi Aplikasi
-**SimpulWarga • SiagaLawu** adalah platform ketangguhan bencana geologi (*Geological Disaster Resilience*) lintas provinsi untuk masyarakat dan sekolah di lereng Gunung Lawu — mencakup sisi barat (**Kabupaten Karanganyar**, Jawa Tengah) dan sisi timur (**Kabupaten Magetan**, Jawa Timur). Sistem mengintegrasikan data resmi **MAGMA Open API v2** secara *real-time* melalui proxy server-side yang patuh batas kuota, analisis dampak spasial berbasis **PostgreSQL + PostGIS**, peta interaktif **React + Leaflet + WMS PVMBG**, **Bot Warga (Telegram & WhatsApp Webhook Adapter)**, serta perangkat keras/virtual **IoT Early Warning System (ESP32 + MQTT)** dengan **Mode Simulasi Latihan Terisolasi**.
+**SiagaLawu** adalah platform ketangguhan bencana geologi (*Geological Disaster Resilience*) lintas provinsi untuk masyarakat dan sekolah di lereng Gunung Lawu — mencakup sisi barat (**Kabupaten Karanganyar**, Jawa Tengah) dan sisi timur (**Kabupaten Magetan**, Jawa Timur). Sistem mengintegrasikan data resmi **MAGMA Open API v2** secara *real-time* melalui proxy server-side yang patuh batas kuota, analisis dampak spasial berbasis **PostgreSQL + PostGIS**, peta interaktif **React + Leaflet + WMS PVMBG**, **Bot Warga (Telegram & WhatsApp)**, serta perangkat keras/virtual **IoT Early Warning System (ESP32 + MQTT)** dengan **Mode Simulasi Latihan Terisolasi**.
 
 ## 2. Permasalahan yang Diselesaikan
 1. **Kesenjangan informasi lintas wilayah administratif:** Lereng Gunung Lawu berada di dua provinsi (Jawa Tengah & Jawa Timur) dan dua kabupaten (Karanganyar & Magetan) dengan koordinasi evakuasi yang membutuhkan satu peta rujukan terpadu.

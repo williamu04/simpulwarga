@@ -1,4 +1,4 @@
-"""Unit & compliance tests for SimpulWarga / SiagaLawu backend."""
+"""Unit & compliance tests for SiagaLawu backend."""
 
 import pytest
 from fastapi.testclient import TestClient

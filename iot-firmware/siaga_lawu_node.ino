@@ -1,5 +1,5 @@
 /*
- * SimpulWarga / SiagaLawu - ESP32 Early Warning System (EWS) Node Firmware
+ * SiagaLawu - ESP32 Early Warning System (EWS) Node Firmware
  * Hardware: ESP32 DevKit v1 + Buzzer/Sirine + LED RGB + LCD I2C 16x2
  * License: MIT
  */
@@ -85,7 +85,7 @@ void reconnectMqtt() {
       mqtt.subscribe("siagalawu/alert/broadcast");
       String villageTopic = "siagalawu/desa/" + String(VILLAGE_BPS) + "/alert";
       mqtt.subscribe(villageTopic.c_str());
-      Serial.println("Terhubung ke Broker MQTT SimpulWarga.");
+      Serial.println("Terhubung ke Broker MQTT SiagaLawu.");
     } else {
       delay(3000);
     }

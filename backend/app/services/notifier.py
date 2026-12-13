@@ -32,7 +32,7 @@ def format_citizen_alert_message(
         f"Rekomendasi Tindakan: {recommendation}\n"
         f"Titik Kumpul Aman: {nearest_assembly_name} ({nearest_assembly_coords})\n"
         f"Rute Evakuasi: {maps_url}\n"
-        f"Sumber Data: MAGMA Indonesia, PVMBG (Bukan kanal peringatan resmi PVMBG)"
+        f"MAGMA Indonesia, PVMBG (Bukan kanal peringatan resmi PVMBG)"
     )
 
 

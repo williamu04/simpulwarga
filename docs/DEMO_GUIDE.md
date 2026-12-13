@@ -1,4 +1,4 @@
-# Panduan Demonstrasi Aplikasi (Demo Flow) — SimpulWarga / SiagaLawu
+# Panduan Demonstrasi Aplikasi (Demo Flow) — SiagaLawu
 
 Panduan ini disiapkan untuk memudahkan dewan juri dan tim penguji menelusuri seluruh alur fitur *end-to-end* dalam 3–5 menit.
 

@@ -7,8 +7,8 @@ import redis.asyncio as aioredis
 
 from app.core.config import get_settings
 
-OFFICIAL_STATE_KEY = "simpulwarga:state:official"
-SIMULATION_STATE_KEY = "simpulwarga:state:simulation"
+OFFICIAL_STATE_KEY = "siagalawu:state:official"
+SIMULATION_STATE_KEY = "siagalawu:state:simulation"
 
 _redis_client: Optional[aioredis.Redis] = None
 

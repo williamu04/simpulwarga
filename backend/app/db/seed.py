@@ -145,7 +145,7 @@ EDUCATION_DATA = [
         "category": "SIMULASI_SEKOLAH",
         "content_md": (
             "### Langkah Simulasi Satuan Pendidikan Aman Bencana (SMAN Tawangmangu & SMAN 1 Plaosan)\n"
-            "1. Guru/admin sekolah mengaktifkan **Mode Simulasi Latihan** melalui dashboard SimpulWarga.\n"
+            "1. Guru/admin sekolah mengaktifkan **Mode Simulasi Latihan** melalui dashboard SiagaLawu.\n"
             "2. Sirine EWS sekolah berbunyi pola latihan dan LCD menampilkan teks `[SIMULASI LATIHAN]`.\n"
             "3. Siswa melindungi kepala, mengenakan masker, dan berbaris tertib menuju titik kumpul sekolah.\n"
             "4. Koordinator kelas menghitung jumlah siswa dan memverifikasi kelengkapan sebelum kembali ke kelas."

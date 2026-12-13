@@ -1,1 +1,1 @@
-"""SimpulWarga / SiagaLawu backend package."""
+"""SiagaLawu backend package."""

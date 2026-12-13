@@ -25,7 +25,7 @@ async def cmd_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         ]
     ]
     await update.message.reply_text(
-        "Selamat datang di *SimpulWarga / SiagaLawu Bot*.\n"
+        "Selamat datang di *SiagaLawu Bot*.\n"
         "Pilih kabupaten tempat tinggal Anda di lereng Gunung Lawu untuk berlangganan peringatan dini:",
         parse_mode="Markdown",
         reply_markup=InlineKeyboardMarkup(keyboard),
@@ -99,9 +99,7 @@ async def cmd_status(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         f"{prefix}*Status Gunung Lawu*\n"
         f"Status Resmi: {official.get('status_label')}\n"
         f"Rekomendasi: {official.get('recommendation')}\n\n"
-        f"Sumber: MAGMA Indonesia, PVMBG\n"
-        f"Pembaruan: {official.get('fetched_at')}\n"
-        f"_Catatan: Aplikasi ini bukan kanal peringatan resmi PVMBG._",
+        f"MAGMA Indonesia, PVMBG • Bukan kanal peringatan resmi PVMBG",
         parse_mode="Markdown",
     )
 
@@ -168,7 +166,7 @@ async def start_telegram_bot() -> None:
         await _tg_app.start()
         if _tg_app.updater:
             await _tg_app.updater.start_polling(drop_pending_updates=True)
-        logger.info("Telegram Bot SimpulWarga berhasil dijalankan.")
+        logger.info("Telegram Bot SiagaLawu berhasil dijalankan.")
     except Exception as exc:
         logger.warning("Gagal menjalankan Telegram Bot polling: %s", exc)
 
