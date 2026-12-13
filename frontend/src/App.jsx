@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Map, Database, Radio, Cpu, BookOpen } from "lucide-react";
-import { apiFetch, OFFICIAL_ATTRIBUTION_TEXT, OFFICIAL_DISCLAIMER_TEXT } from "./api";
+import { apiFetch, formatWibTime, OFFICIAL_ATTRIBUTION_TEXT, OFFICIAL_DISCLAIMER_TEXT } from "./api";
 import BrandLogo from "./components/BrandLogo";
-import ComplianceBanner, { SimulationOverrideBar } from "./components/ComplianceBanner";
+import { SimulationOverrideBar } from "./components/ComplianceBanner";
 import MapView from "./components/MapView";
 import MagmaFeedView from "./components/MagmaFeedView";
 import SimulationView from "./components/SimulationView";
@@ -147,9 +147,6 @@ export default function App() {
         )}
         {activeTab === "iot" && <IotMonitorView statusData={statusData} />}
         {activeTab === "edu" && <EducationView />}
-
-        {/* Mandatory PVMBG / MAGMA Attribution & Compliance Bar */}
-        <ComplianceBanner statusData={statusData} showRecommendation={activeTab !== "map"} />
       </main>
 
       {/* Civic Footer */}
@@ -158,8 +155,12 @@ export default function App() {
           <span>
             <strong className="text-[#1B4332]">SIAGA LAWU</strong> — Tim Semar Muda (UNS)
           </span>
-          <span>
-            {OFFICIAL_ATTRIBUTION_TEXT} • {OFFICIAL_DISCLAIMER_TEXT}
+          <span className="flex flex-wrap items-center justify-center sm:justify-end gap-x-2 gap-y-1">
+            <span>{OFFICIAL_ATTRIBUTION_TEXT}</span>
+            <span>•</span>
+            <span className="font-mono">{formatWibTime(statusData?.official?.fetched_at)}</span>
+            <span>•</span>
+            <span>{OFFICIAL_DISCLAIMER_TEXT}</span>
           </span>
         </div>
       </footer>
