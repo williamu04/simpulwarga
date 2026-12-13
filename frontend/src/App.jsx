@@ -11,10 +11,10 @@ import EducationView from "./components/EducationView";
 
 const TABS = [
   { id: "map", label: "Peta Evakuasi", icon: Map },
-  { id: "magma", label: "Data Resmi MAGMA", icon: Database },
+  { id: "magma", label: "Data MAGMA", icon: Database },
   { id: "sim", label: "Simulasi & Bot", icon: Radio },
-  { id: "iot", label: "Node IoT Desa", icon: Cpu },
-  { id: "edu", label: "Edukasi Bencana", icon: BookOpen },
+  { id: "iot", label: "Node IoT", icon: Cpu },
+  { id: "edu", label: "Edukasi", icon: BookOpen },
 ];
 
 export default function App() {
@@ -69,7 +69,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#1E242B] flex flex-col">
+    <div className="min-h-screen bg-[#F7F5F0] text-[#1E242B] flex flex-col overflow-x-hidden">
       {/* Persistent Top Simulation Drill Override Banner */}
       <SimulationOverrideBar
         statusData={statusData}
@@ -77,27 +77,30 @@ export default function App() {
         hasAuth={Boolean(user)}
       />
 
-      {/* Brand Header & Navigation with Topographic Contour Backdrop */}
+      {/* Brand Header & Responsive Navigation */}
       <header className="sticky top-0 z-30 border-b border-[#E2DDD3] bg-white/95 backdrop-blur topo-bg">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <BrandLogo className="h-11 w-11 shrink-0 shadow-sm" />
-            <div>
+        <div className="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <BrandLogo className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 shadow-sm" />
+            <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-heading text-lg sm:text-xl font-bold tracking-tight text-[#1B4332]">
+                <h1 className="font-heading text-base sm:text-xl font-bold tracking-tight text-[#1B4332] whitespace-nowrap">
                   SimpulWarga
                 </h1>
-                <span className="inline-flex items-center rounded-full bg-[#1B4332]/10 border border-[#1B4332]/20 px-2.5 py-0.5 font-heading text-[11px] font-bold tracking-wide text-[#1B4332]">
+                <span className="inline-flex items-center rounded-full bg-[#1B4332]/10 border border-[#1B4332]/20 px-2.5 py-0.5 font-heading text-[10px] sm:text-[11px] font-bold tracking-wide text-[#1B4332] whitespace-nowrap shrink-0">
                   SIAGA LAWU • Karanganyar – Magetan
                 </span>
               </div>
-              <p className="text-xs text-[#525B65]">
-                Platform Kesiapsiagaan Komunitas, Peta Evakuasi & Peringatan Dini Lereng Gunung Lawu
+              <p className="text-[11px] sm:text-xs text-[#525B65] truncate">
+                Peringatan Dini & Evakuasi Spasial Gunung Lawu
               </p>
             </div>
           </div>
 
-          <nav aria-label="Navigasi Utama" className="flex flex-wrap gap-1.5">
+          <nav
+            aria-label="Navigasi Utama"
+            className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 xl:pb-0"
+          >
             {TABS.map((t) => {
               const Icon = t.icon;
               const active = activeTab === t.id;
@@ -105,14 +108,14 @@ export default function App() {
                 <button
                   key={t.id}
                   onClick={() => setActiveTab(t.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-[12px] px-3.5 py-2 font-heading text-xs font-semibold transition ${
+                  className={`min-h-[44px] inline-flex items-center gap-1.5 rounded-[12px] px-3.5 py-2 font-heading text-xs font-semibold whitespace-nowrap shrink-0 transition ${
                     active
                       ? "bg-[#1B4332] text-white shadow-sm"
                       : "bg-[#F7F5F0] text-[#1E242B] border border-[#E2DDD3] hover:bg-[#1B4332]/10 hover:text-[#1B4332]"
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5" />
-                  {t.label}
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span>{t.label}</span>
                 </button>
               );
             })}
@@ -121,8 +124,17 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl w-full mx-auto px-4 py-5 space-y-5 flex-1">
-        {activeTab === "map" && <MapView statusData={statusData} />}
+      <main className="max-w-[1600px] w-full mx-auto px-3 sm:px-5 py-4 sm:py-5 space-y-4 flex-1 min-w-0">
+        {activeTab === "map" && (
+          <MapView
+            statusData={statusData}
+            user={user}
+            onAuthSuccess={setUser}
+            onStatusChanged={fetchStatus}
+            onOpenSimTab={() => setActiveTab("sim")}
+            onOpenIotTab={() => setActiveTab("iot")}
+          />
+        )}
         {activeTab === "magma" && <MagmaFeedView statusData={statusData} />}
         {activeTab === "sim" && (
           <SimulationView
@@ -136,15 +148,15 @@ export default function App() {
         {activeTab === "iot" && <IotMonitorView statusData={statusData} />}
         {activeTab === "edu" && <EducationView />}
 
-        {/* Mandatory PVMBG / MAGMA Attribution & Compliance Bar on Every View */}
+        {/* Mandatory PVMBG / MAGMA Attribution & Compliance Bar */}
         <ComplianceBanner statusData={statusData} showRecommendation={activeTab !== "map"} />
       </main>
 
       {/* Civic Footer */}
-      <footer className="border-t border-[#E2DDD3] bg-white py-3.5 px-4 text-center text-[11px] text-[#525B65]">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <footer className="border-t border-[#E2DDD3] bg-white py-3.5 px-3 sm:px-5 text-[11px] text-[#525B65]">
+        <div className="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
           <span>
-            <strong className="text-[#1B4332]">SimpulWarga • SIAGA LAWU</strong> — Tim Semar Muda (Universitas Sebelas Maret)
+            <strong className="text-[#1B4332]">SimpulWarga • SIAGA LAWU</strong> — Tim Semar Muda (UNS)
           </span>
           <span>
             {OFFICIAL_ATTRIBUTION_TEXT} • {OFFICIAL_DISCLAIMER_TEXT}

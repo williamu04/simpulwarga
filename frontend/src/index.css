@@ -20,7 +20,9 @@
 }
 
 @layer base {
+  html,
   body {
+    overflow-x: hidden;
     background-color: var(--color-surface-canvas);
     color: var(--color-ink-primary);
     font-family: 'Inter', sans-serif;
@@ -47,6 +49,25 @@
 .leaflet-container {
   font-family: 'Inter', sans-serif;
   z-index: 1;
+}
+
+/* Thumb-friendly >=44x44px Leaflet zoom buttons */
+.leaflet-touch .leaflet-bar a,
+.leaflet-bar a {
+  width: 44px !important;
+  height: 44px !important;
+  line-height: 44px !important;
+  color: #1E242B !important;
+  background-color: #FFFFFF !important;
+  border-color: #1E242B !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @keyframes evacDashFlow {
