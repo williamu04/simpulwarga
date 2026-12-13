@@ -34,54 +34,72 @@ export default function MagmaFeedView({ statusData }) {
   const gm = liveFeeds?.ground_movement_latest?.data?.data?.laporan;
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-5">
+      <div className="civic-card p-4 sm:p-5 topo-bg flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-white">Integrasi Data Resmi MAGMA Open API v2</h2>
-          <p className="text-xs text-slate-400">
-            Seluruh data di bawah diambil dari proxy backend ter-cache dan ditampilkan apa adanya dari PVMBG.
+          <h2 className="font-heading text-lg font-bold text-[#1B4332]">
+            Integrasi Data Resmi MAGMA Open API v2
+          </h2>
+          <p className="text-xs text-[#525B65]">
+            Seluruh status, laporan aktivitas berkala (VAR), dan rekomendasi teknis diambil melalui proxy server-side dan ditampilkan apa adanya dari PVMBG.
           </p>
         </div>
         <button
           onClick={loadFeeds}
           disabled={loading}
-          className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-sky-400 disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-[12px] bg-[#1B4332] px-4 py-2 font-heading text-xs font-bold text-white hover:bg-[#143326] disabled:opacity-50 transition"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-          Muat Ulang Cache MAGMA
+          Segarkan Cache MAGMA
         </button>
       </div>
 
-      {error && <div className="rounded-xl bg-rose-500/20 border border-rose-500/40 p-3 text-xs text-rose-200">{error}</div>}
+      {error && (
+        <div className="rounded-[12px] bg-[#FEF2F2] border border-[#9B2226]/40 p-3 text-xs text-[#9B2226]">
+          {error}
+        </div>
+      )}
 
       {/* Gunung Api Aktif Regional Jawa Tengah & Jawa Timur */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 space-y-3">
-        <h3 className="text-sm font-bold text-white flex items-center gap-2">
-          <Mountain className="h-4 w-4 text-amber-400" />
-          Pemantauan Gunung Api Terdekat (Jawa Tengah, DIY & Jawa Timur — VAR Resmi PVMBG)
+      <div className="civic-card p-4 sm:p-5 space-y-4">
+        <h3 className="font-heading text-sm font-bold text-[#1B4332] flex items-center gap-2">
+          <Mountain className="h-4 w-4 text-[#D95D39]" />
+          Pemantauan Gunung Api Aktif Terdekat (Jawa Tengah, DIY & Jawa Timur — VAR Resmi PVMBG)
         </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
           {regional.map((v) => {
             const b = LEVEL_BADGES[v.activity_level] || LEVEL_BADGES[1];
             return (
-              <div key={v.code} className="rounded-xl border border-slate-800 bg-slate-950/70 p-3 space-y-2">
+              <div key={v.code} className="rounded-[12px] border border-[#E2DDD3] bg-[#F7F5F0]/60 p-3.5 space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="font-bold text-white text-sm">{v.name} ({v.code})</div>
-                    <div className="text-[11px] text-slate-400">{v.regency} • {v.province}</div>
+                    <div className="font-heading font-bold text-[#1E242B] text-sm">
+                      {v.name} <span className="font-mono text-xs text-[#525B65]">({v.code})</span>
+                    </div>
+                    <div className="text-[11px] text-[#525B65]">
+                      {v.regency} • {v.province}
+                    </div>
                   </div>
-                  <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${b.bg}`}>{b.label}</span>
+                  <span className={`rounded-full border px-2.5 py-0.5 font-heading text-[10px] font-bold shrink-0 ${b.bg}`}>
+                    {b.label}
+                  </span>
                 </div>
                 {v.visual_summary && (
-                  <p className="text-[11px] text-slate-300 line-clamp-3">{v.visual_summary}</p>
+                  <p className="text-[11px] text-[#1E242B] line-clamp-3 leading-relaxed">{v.visual_summary}</p>
                 )}
                 {v.recommendation && (
                   <details className="text-[11px]">
-                    <summary className="cursor-pointer text-sky-400 font-semibold">Lihat Rekomendasi Asli PVMBG</summary>
-                    <p className="mt-1.5 text-slate-300 whitespace-pre-line">{v.recommendation}</p>
+                    <summary className="cursor-pointer font-heading text-[#1B4332] font-semibold hover:underline">
+                      Lihat Rekomendasi Asli PVMBG
+                    </summary>
+                    <p className="mt-1.5 rounded-lg bg-white border border-[#E2DDD3] p-2.5 text-[#1E242B] whitespace-pre-line leading-relaxed">
+                      {v.recommendation}
+                    </p>
                   </details>
                 )}
-                <div className="text-[10px] text-slate-500">Notice: {v.noticenumber || "-"} • {v.report_date || "-"}</div>
+                <div className="font-mono text-[10px] text-[#525B65] pt-1 border-t border-[#E2DDD3]">
+                  Notice: {v.noticenumber || "-"} • {v.report_date || "-"}
+                </div>
               </div>
             );
           })}
@@ -91,55 +109,77 @@ export default function MagmaFeedView({ statusData }) {
       {/* VEN, VONA, EQ, Ground Movement */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {ven && (
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 space-y-2">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Flame className="h-4 w-4 text-rose-400" /> Kejadian Letusan Terkini (VEN Latest)
+          <div className="civic-card p-4 space-y-2.5">
+            <h3 className="font-heading text-sm font-bold text-[#1B4332] flex items-center gap-2">
+              <Flame className="h-4 w-4 text-[#E85D04]" /> Kejadian Letusan Terkini (VEN Latest)
             </h3>
-            <div className="text-xs text-slate-300 space-y-1">
-              <div className="font-bold text-white text-sm">G. {ven.nama_gunung_api} ({ven.code_ga}) — {ven.tingkat_aktivitas}</div>
-              <div>Waktu: {ven.local_datetime} {ven.time_zone}</div>
-              <p className="text-slate-400 whitespace-pre-line line-clamp-4">{ven.rekomendasi}</p>
-              {ven.foto && <img src={ven.foto} alt={ven.nama_gunung_api} className="mt-2 rounded-lg max-h-44 w-full object-cover border border-slate-800" />}
+            <div className="text-xs text-[#1E242B] space-y-1.5">
+              <div className="font-heading font-bold text-sm">
+                G. {ven.nama_gunung_api} ({ven.code_ga}) —{" "}
+                <span className="text-[#E85D04]">{ven.tingkat_aktivitas}</span>
+              </div>
+              <div className="font-mono text-[11px] text-[#525B65]">
+                Waktu: {ven.local_datetime} {ven.time_zone}
+              </div>
+              <p className="text-[#525B65] whitespace-pre-line line-clamp-4 leading-relaxed">{ven.rekomendasi}</p>
+              {ven.foto && (
+                <img
+                  src={ven.foto}
+                  alt={ven.nama_gunung_api}
+                  className="mt-2 rounded-lg max-h-44 w-full object-cover border border-[#E2DDD3]"
+                />
+              )}
             </div>
           </div>
         )}
 
         {vona && (
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 space-y-2">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Plane className="h-4 w-4 text-orange-400" /> Peringatan Abu Penerbangan (VONA Latest)
+          <div className="civic-card p-4 space-y-2.5">
+            <h3 className="font-heading text-sm font-bold text-[#1B4332] flex items-center gap-2">
+              <Plane className="h-4 w-4 text-[#D95D39]" /> Peringatan Abu Penerbangan (VONA Latest)
             </h3>
-            <div className="text-xs text-slate-300 space-y-1">
-              <div className="font-bold text-white text-sm">
-                G. {vona.volcano} ({vona.code_id}) • Kode Warna: <span className="text-orange-300">{vona.cu_code}</span>
+            <div className="text-xs text-[#1E242B] space-y-1.5">
+              <div className="font-heading font-bold text-sm">
+                G. {vona.volcano} ({vona.code_id}) • Kode Warna:{" "}
+                <span className="rounded bg-[#FFF7ED] border border-[#E85D04]/40 px-2 py-0.5 font-mono text-xs text-[#E85D04]">
+                  {vona.cu_code}
+                </span>
               </div>
-              <div>Notice: {vona.noticenumber} • Diterbitkan: {vona.issued}</div>
-              <p className="text-slate-400">{vona.description || vona.vas}</p>
+              <div className="font-mono text-[11px] text-[#525B65]">
+                Notice: {vona.noticenumber} • Diterbitkan: {vona.issued}
+              </div>
+              <p className="text-[#525B65] leading-relaxed">{vona.description || vona.vas}</p>
             </div>
           </div>
         )}
 
         {eq && (
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 space-y-2">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Activity className="h-4 w-4 text-cyan-400" /> Analisis Geologi Gempa Bumi Terkini
+          <div className="civic-card p-4 space-y-2">
+            <h3 className="font-heading text-sm font-bold text-[#1B4332] flex items-center gap-2">
+              <Activity className="h-4 w-4 text-[#2D6A4F]" /> Analisis Geologi Gempa Bumi Terkini
             </h3>
-            <div className="text-xs text-slate-300 space-y-1">
-              <div className="font-semibold text-white">{eq.judul || "Gempa Bumi Indonesia"}</div>
-              <div>Magnitudo: M {eq.magnitude || "-"} • Kedalaman: {eq.kedalaman || "-"} km • Lokasi: {eq.lokasi || "-"}</div>
-              <div className="text-slate-400">{eq.local_datetime} {eq.time_zone}</div>
+            <div className="text-xs text-[#1E242B] space-y-1">
+              <div className="font-heading font-semibold">{eq.judul || "Gempa Bumi Indonesia"}</div>
+              <div className="font-mono text-[11px] text-[#1E242B]">
+                Magnitudo: M {eq.magnitude || "-"} • Kedalaman: {eq.kedalaman || "-"} km • Lokasi: {eq.lokasi || "-"}
+              </div>
+              <div className="font-mono text-[11px] text-[#525B65]">
+                {eq.local_datetime || formatWibTime(liveFeeds?.earthquake_latest?.fetched_at)} {eq.time_zone || ""}
+              </div>
             </div>
           </div>
         )}
 
         {gm && (
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 space-y-2">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Compass className="h-4 w-4 text-emerald-400" /> Tanggapan Gerakan Tanah Terkini
+          <div className="civic-card p-4 space-y-2">
+            <h3 className="font-heading text-sm font-bold text-[#1B4332] flex items-center gap-2">
+              <Compass className="h-4 w-4 text-[#2D6A4F]" /> Tanggapan Gerakan Tanah Terkini
             </h3>
-            <div className="text-xs text-slate-300 space-y-1">
-              <div className="font-semibold text-white">{gm.judul}</div>
-              <div>Pelapor: {gm.pelapor} • {gm.updated_at}</div>
+            <div className="text-xs text-[#1E242B] space-y-1">
+              <div className="font-heading font-semibold">{gm.judul}</div>
+              <div className="font-mono text-[11px] text-[#525B65]">
+                Pelapor: {gm.pelapor} • {gm.updated_at}
+              </div>
             </div>
           </div>
         )}
@@ -147,34 +187,40 @@ export default function MagmaFeedView({ statusData }) {
 
       {/* Visual CCTV & Helicorder */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 space-y-3">
-          <h3 className="text-sm font-bold text-white flex items-center gap-2">
-            <Camera className="h-4 w-4 text-sky-400" /> Citra CCTV Gunung Api (MAGMA Visual)
+        <div className="civic-card p-4 space-y-3">
+          <h3 className="font-heading text-sm font-bold text-[#1B4332] flex items-center gap-2">
+            <Camera className="h-4 w-4 text-[#D95D39]" /> Citra CCTV Gunung Api (MAGMA Visual)
           </h3>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2.5">
             {visuals.slice(0, 4).map((item) => (
-              <div key={item.id} className="rounded-xl border border-slate-800 bg-slate-950 overflow-hidden">
-                {item.urls?.[0] && <img src={item.urls[0]} alt={item.volcano_name} className="h-28 w-full object-cover" />}
+              <div key={item.id} className="rounded-xl border border-[#E2DDD3] bg-[#F7F5F0] overflow-hidden">
+                {item.urls?.[0] && (
+                  <img src={item.urls[0]} alt={item.volcano_name} className="h-28 w-full object-cover" />
+                )}
                 <div className="p-2 text-[11px]">
-                  <div className="font-bold text-white">{item.volcano_name}</div>
-                  <div className="text-slate-400">{item.station} ({item.sensor})</div>
+                  <div className="font-heading font-bold text-[#1E242B]">{item.volcano_name}</div>
+                  <div className="font-mono text-[#525B65]">
+                    {item.station} ({item.sensor})
+                  </div>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 space-y-3">
-          <h3 className="text-sm font-bold text-white flex items-center gap-2">
-            <Activity className="h-4 w-4 text-emerald-400" /> Seismogram (MAGMA Helicorder)
+        <div className="civic-card p-4 space-y-3">
+          <h3 className="font-heading text-sm font-bold text-[#1B4332] flex items-center gap-2">
+            <Activity className="h-4 w-4 text-[#2D6A4F]" /> Seismogram (MAGMA Helicorder)
           </h3>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2.5">
             {helicorders.slice(0, 4).map((h) => (
-              <div key={h.id} className="rounded-xl border border-slate-800 bg-slate-950 overflow-hidden">
-                {h.preview?.url && <img src={h.preview.url} alt={h.scnl} className="h-28 w-full object-cover bg-white" />}
+              <div key={h.id} className="rounded-xl border border-[#E2DDD3] bg-[#F7F5F0] overflow-hidden">
+                {h.preview?.url && (
+                  <img src={h.preview.url} alt={h.scnl} className="h-28 w-full object-cover bg-white" />
+                )}
                 <div className="p-2 text-[11px]">
-                  <div className="font-bold text-white">{h.volcano_name}</div>
-                  <div className="text-slate-400">{h.scnl}</div>
+                  <div className="font-heading font-bold text-[#1E242B]">{h.volcano_name}</div>
+                  <div className="font-mono text-[#525B65]">{h.scnl}</div>
                 </div>
               </div>
             ))}
