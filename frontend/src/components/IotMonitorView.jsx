@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import mqtt from "mqtt";
-import { Radio, Volume2, VolumeX, Cpu, Wifi } from "lucide-react";
+import { Radio, Volume2, VolumeX, Cpu, Wifi, Shield } from "lucide-react";
 import { apiFetch, formatWibTime } from "../api";
 
 export default function IotMonitorView({ statusData }) {
   const [devices, setDevices] = useState([]);
-  const [mqttStatus, setMqttStatus] = useState("Menghubungkan...");
+  const [mqttConnected, setMqttConnected] = useState(false);
+  const [mqttStatusLabel, setMqttStatusLabel] = useState("CONNECTING • siagalawu/alert/broadcast");
   const [latestPayload, setLatestPayload] = useState(null);
   const [audioEnabled, setAudioEnabled] = useState(false);
   const audioTimerRef = useRef(null);
@@ -28,7 +29,8 @@ export default function IotMonitorView({ statusData }) {
     const client = mqtt.connect(brokerUrl, { reconnectPeriod: 4000 });
 
     client.on("connect", () => {
-      setMqttStatus("Terhubung (MQTT WebSocket)");
+      setMqttConnected(true);
+      setMqttStatusLabel("CONNECTED • siagalawu/alert/broadcast");
       client.subscribe("siagalawu/alert/broadcast");
     });
 
@@ -42,7 +44,8 @@ export default function IotMonitorView({ statusData }) {
     });
 
     client.on("error", () => {
-      setMqttStatus("Mode Fallback REST (Broker WS offline)");
+      setMqttConnected(false);
+      setMqttStatusLabel("REST FALLBACK • siagalawu/alert/broadcast");
     });
 
     return () => {
@@ -50,7 +53,7 @@ export default function IotMonitorView({ statusData }) {
     };
   }, []);
 
-  // Synthesize audible ESP32 buzzer tone via Web Audio API when audioEnabled is toggled on
+  // Synthesize audible ESP32 buzzer tone via Web Audio API when toggled on
   useEffect(() => {
     if (audioTimerRef.current) {
       clearInterval(audioTimerRef.current);
@@ -60,8 +63,10 @@ export default function IotMonitorView({ statusData }) {
     if (!audioEnabled || pattern === "SILENT") return;
 
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const intervalMs = pattern === "EMERGENCY_RAPID" ? 250 : pattern === "CONTINUOUS_PULSE" ? 500 : 1100;
-    const freq = pattern === "EMERGENCY_RAPID" ? 980 : pattern === "CONTINUOUS_PULSE" ? 780 : 580;
+    const intervalMs =
+      pattern === "EMERGENCY_RAPID" ? 250 : pattern === "CONTINUOUS_PULSE" ? 500 : 1100;
+    const freq =
+      pattern === "EMERGENCY_RAPID" ? 980 : pattern === "CONTINUOUS_PULSE" ? 780 : 580;
 
     const beep = () => {
       const osc = ctx.createOscillator();
@@ -83,94 +88,160 @@ export default function IotMonitorView({ statusData }) {
     };
   }, [audioEnabled, latestPayload?.siren_pattern]);
 
+  const isSim = Boolean(statusData?.is_simulation_active) || latestPayload?.mode === "SIMULATION";
   const effectiveLevel = latestPayload?.level || statusData?.effective_level || 1;
-  const ledColor = latestPayload?.led_color || (effectiveLevel >= 4 ? "RED" : effectiveLevel === 3 ? "ORANGE" : effectiveLevel === 2 ? "YELLOW" : "GREEN");
-  const lcd1 = latestPayload?.lcd_line1 || (statusData?.is_simulation_active ? "[SIM] LEVEL AKTIF" : "LAWU NORMAL LV.1");
+  const ledColor =
+    latestPayload?.led_color ||
+    (effectiveLevel >= 4
+      ? "RED"
+      : effectiveLevel === 3
+      ? "ORANGE"
+      : effectiveLevel === 2
+      ? "YELLOW"
+      : "GREEN");
+  const lcd1 =
+    latestPayload?.lcd_line1 || (isSim ? "[SIM] LEVEL AKTIF" : "LAWU NORMAL LV.1");
   const lcd2 = latestPayload?.lcd_line2 || "PANTAU MAGMA";
   const sirenPattern = latestPayload?.siren_pattern || "SILENT";
+  const isSirenActive = sirenPattern !== "SILENT";
 
   const ledStyles = {
-    GREEN: "bg-emerald-400 shadow-[0_0_25px_#34d399]",
-    YELLOW: "bg-amber-400 shadow-[0_0_25px_#fbbf24] animate-pulse",
-    ORANGE: "bg-orange-500 shadow-[0_0_30px_#f97316] animate-pulse",
-    RED: "bg-rose-500 shadow-[0_0_35px_#f43f5e] animate-ping",
+    GREEN: "bg-[#2D6A4F] shadow-[0_0_20px_#2D6A4F]",
+    YELLOW: "bg-[#E9A825] shadow-[0_0_24px_#E9A825] animate-pulse",
+    ORANGE: "bg-[#E85D04] shadow-[0_0_28px_#E85D04] animate-pulse",
+    RED: "bg-[#9B2226] shadow-[0_0_32px_#9B2226] animate-ping",
+    DRILL: "bg-[#3A86FF] shadow-[0_0_28px_#3A86FF] animate-pulse",
   };
+  const strobeClass = isSim && effectiveLevel === 1 ? ledStyles.DRILL : ledStyles[ledColor] || ledStyles.GREEN;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      {/* Virtual ESP32 Device Panel */}
-      <div className="lg:col-span-5 rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-5">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 font-bold text-white">
-            <Cpu className="h-5 w-5 text-amber-400" />
-            Simulator Perangkat IoT Virtual (ESP32)
+      {/* Ruggedized Weatherproof Hardware Enclosure Card */}
+      <div className="lg:col-span-5 civic-card p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 font-heading text-sm font-bold text-[#1B4332]">
+            <Cpu className="h-5 w-5 text-[#D95D39]" />
+            Virtual IoT Village Node (ESP32)
           </div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-slate-800 px-2.5 py-1 text-[11px] text-emerald-300">
-            <Wifi className="h-3 w-3" /> {mqttStatus}
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium ${
+              mqttConnected
+                ? "bg-[#ECFDF5] text-[#2D6A4F] border-[#2D6A4F]/40"
+                : "bg-[#FFFBEB] text-[#78350F] border-[#E9A825]/50"
+            }`}
+          >
+            <Wifi className="h-3 w-3" /> {mqttStatusLabel}
           </span>
         </div>
 
-        {/* Hardware Enclosure Mockup */}
-        <div className="rounded-2xl border-2 border-slate-700 bg-slate-950 p-5 space-y-5 shadow-inner">
-          <div className="flex items-center justify-between">
+        {/* Ruggedized IP66 Enclosure */}
+        <div className="relative rounded-[14px] border-4 border-[#374151] bg-[#1E242B] p-5 text-[#F7F5F0] shadow-lg space-y-5">
+          {/* Corner Mounting Bolts */}
+          <span className="absolute top-2 left-2 h-2.5 w-2.5 rounded-full bg-[#6B7280] border border-[#111827]" />
+          <span className="absolute top-2 right-2 h-2.5 w-2.5 rounded-full bg-[#6B7280] border border-[#111827]" />
+          <span className="absolute bottom-2 left-2 h-2.5 w-2.5 rounded-full bg-[#6B7280] border border-[#111827]" />
+          <span className="absolute bottom-2 right-2 h-2.5 w-2.5 rounded-full bg-[#6B7280] border border-[#111827]" />
+
+          <div className="flex items-center justify-between pt-1">
             <div>
-              <div className="text-[11px] text-slate-400 uppercase tracking-wider">Topik MQTT</div>
-              <code className="text-xs text-sky-300">siagalawu/alert/broadcast</code>
+              <div className="font-mono text-[10px] uppercase tracking-widest text-[#9CA3AF] flex items-center gap-1">
+                <Shield className="h-3 w-3 text-[#2D6A4F]" /> UNIT POSKO DESA • IP66
+              </div>
+              <div className="font-mono text-xs text-white mt-0.5">
+                {isSim ? "MODE: DRILL SIMULASI" : "MODE: RESMI MAGMA"}
+              </div>
             </div>
+
+            {/* Strobe LED Dome */}
+            <div className="flex items-center gap-2.5">
+              {isSim && (
+                <span className="rounded bg-[#3A86FF] px-2 py-0.5 font-mono text-[10px] font-bold text-white">
+                  DRILL
+                </span>
+              )}
+              <div className="flex flex-col items-center gap-1">
+                <div className={`h-8 w-8 rounded-full border-2 border-white/60 ${strobeClass}`} />
+                <span className="font-mono text-[9px] text-[#9CA3AF]">STROBE LED</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Backlit 16x2 Character LCD Screen */}
+          <div className="rounded-lg border-4 border-[#111827] bg-[#163826] px-4 py-3.5 shadow-inner">
+            <div className="font-mono text-base sm:text-lg tracking-[0.16em] text-[#A7F3D0] leading-snug">
+              <div>{lcd1.padEnd(16, " ").slice(0, 16)}</div>
+              <div>{lcd2.padEnd(16, " ").slice(0, 16)}</div>
+            </div>
+          </div>
+
+          {/* Audio-Wave Siren Indicator & Controls */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3">
             <div className="flex items-center gap-3">
-              <span className="text-xs text-slate-400">Strobo LED:</span>
-              <div className={`h-7 w-7 rounded-full border-2 border-white/40 ${ledStyles[ledColor] || ledStyles.GREEN}`} />
+              {/* Visual Audio-Wave Bars */}
+              <div className="flex items-end gap-1 h-6 px-2 py-1 rounded bg-black/30 border border-white/10">
+                {[0, 1, 2, 3, 4].map((bar) => (
+                  <span
+                    key={bar}
+                    style={{ animationDelay: `${bar * 110}ms` }}
+                    className={`w-1 rounded-full ${
+                      isSirenActive
+                        ? "h-4 bg-[#D95D39] audio-wave-bar"
+                        : "h-1.5 bg-[#525B65]"
+                    }`}
+                  />
+                ))}
+              </div>
+              <div className="text-xs">
+                <div className="font-mono text-[10px] text-[#9CA3AF]">SIRINE BUZZER</div>
+                <div className="font-mono text-xs font-bold text-[#E9A825]">{sirenPattern}</div>
+              </div>
             </div>
-          </div>
 
-          {/* 16x2 Character LCD */}
-          <div className="rounded-xl border-4 border-slate-800 bg-[#1a4d2e] p-4 font-mono text-lg tracking-widest text-[#b6ffce] shadow-inner">
-            <div>{lcd1.padEnd(16, " ").slice(0, 16)}</div>
-            <div>{lcd2.padEnd(16, " ").slice(0, 16)}</div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="text-slate-300">
-              Pola Sirine: <strong className="text-amber-300">{sirenPattern}</strong>
-            </div>
             <button
               onClick={() => setAudioEnabled((v) => !v)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition ${
-                audioEnabled ? "bg-rose-500 text-white" : "bg-slate-800 text-slate-200 hover:bg-slate-700"
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-heading text-xs font-bold transition ${
+                audioEnabled
+                  ? "bg-[#D95D39] text-white hover:bg-[#c24d2b]"
+                  : "bg-white/10 text-white hover:bg-white/20"
               }`}
             >
               {audioEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-              {audioEnabled ? "Matikan Audio Sirine" : "Aktifkan Audio Sirine Demo"}
+              {audioEnabled ? "Matikan Audio" : "Uji Audio Sirine"}
             </button>
           </div>
+
           {latestPayload?.timestamp_wib && (
-            <div className="text-[11px] text-slate-500">
-              Payload terakhir diterima: {formatWibTime(latestPayload.timestamp_wib)} (Mode: {latestPayload.mode})
+            <div className="font-mono text-[10px] text-[#9CA3AF]">
+              Telemetri WIB: {formatWibTime(latestPayload.timestamp_wib)}
             </div>
           )}
         </div>
       </div>
 
       {/* Deployed Village & School Nodes */}
-      <div className="lg:col-span-7 rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-4">
-        <h3 className="text-sm font-bold text-white flex items-center gap-2">
-          <Radio className="h-4 w-4 text-emerald-400" />
-          Daftar Node EWS Balai Desa & Sekolah Lereng Lawu
-        </h3>
+      <div className="lg:col-span-7 civic-card p-5 space-y-4">
+        <div className="flex items-center justify-between border-b border-[#E2DDD3] pb-3">
+          <h3 className="font-heading text-sm font-bold text-[#1B4332] flex items-center gap-2">
+            <Radio className="h-4 w-4 text-[#2D6A4F]" />
+            Jaringan Node EWS Balai Desa & Sekolah Lereng Lawu
+          </h3>
+          <span className="font-mono text-xs text-[#525B65]">{devices.length} Unit Aktif</span>
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {devices.map((d) => (
-            <div key={d.id} className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 text-xs space-y-1">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-white">{d.label}</span>
-                <span className="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+            <div key={d.id} className="rounded-[12px] border border-[#E2DDD3] bg-[#F7F5F0]/70 p-3.5 text-xs space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-heading font-bold text-[#1E242B]">{d.label}</span>
+                <span className="rounded-full bg-[#ECFDF5] border border-[#2D6A4F]/30 px-2 py-0.5 font-mono text-[10px] font-bold text-[#2D6A4F]">
                   {d.status}
                 </span>
               </div>
-              <div className="text-slate-400">
+              <div className="text-[#525B65]">
                 Desa {d.village_name}, Kab. {d.regency}
               </div>
-              <div className="text-[11px] text-sky-400">
-                UID: {d.device_uid} • Topik: <code>siagalawu/desa/{d.village_bps}/alert</code>
+              <div className="font-mono text-[11px] text-[#1B4332] bg-white border border-[#E2DDD3] rounded px-2 py-1">
+                {d.device_uid} • siagalawu/desa/{d.village_bps}/alert
               </div>
             </div>
           ))}
