@@ -44,3 +44,11 @@ mosquitto_log/
 Thumbs.db
 *.log
 /tmp/
+
+# Competition reference PDFs, unused root images, and draft spec
+*.pdf
+*.jpeg
+*.jpg
+/logo_only.png
+/logo_reversed.png
+/spec.md
