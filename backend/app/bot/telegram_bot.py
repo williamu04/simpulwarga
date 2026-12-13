@@ -157,6 +157,7 @@ async def start_telegram_bot() -> None:
     try:
         _tg_app = Application.builder().token(settings.TELEGRAM_BOT_TOKEN).build()
         _tg_app.add_handler(CommandHandler("start", cmd_start))
+        _tg_app.add_handler(CommandHandler("daftar", cmd_start))
         _tg_app.add_handler(CommandHandler("status", cmd_status))
         _tg_app.add_handler(CommandHandler("rute", cmd_rute))
         _tg_app.add_handler(CommandHandler("edukasi", cmd_edukasi))
