@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { BookOpen, CheckSquare, Square, Award, ShieldCheck } from "lucide-react";
 import { apiFetch } from "../api";
+import MarkdownContent from "./MarkdownContent";
 
 const QUIZ_QUESTIONS = [
   {
@@ -85,9 +86,7 @@ export default function EducationView() {
                     {m.category}
                   </span>
                 </div>
-                <div className="text-xs text-[#1E242B] whitespace-pre-line leading-relaxed max-w-prose">
-                  {m.content_md}
-                </div>
+                <MarkdownContent content={m.content_md} />
               </article>
             ))}
         </div>
