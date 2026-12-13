@@ -1,3 +1,8 @@
+export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/+$/, "");
+export const WS_BASE_URL = API_BASE_URL
+  ? API_BASE_URL.replace(/^http/i, "ws")
+  : `${window.location.protocol === "https:" ? "wss" : "ws"}://${window.location.host}`;
+
 export async function apiFetch(path, options = {}) {
   const token = localStorage.getItem("siagalawu_jwt");
   const headers = {
@@ -7,7 +12,8 @@ export async function apiFetch(path, options = {}) {
   if (token) {
     headers.Authorization = `Bearer ${token}`;
   }
-  const resp = await fetch(path, { ...options, headers });
+  const url = path.startsWith("http") ? path : `${API_BASE_URL}${path}`;
+  const resp = await fetch(url, { ...options, headers });
   const data = await resp.json().catch(() => ({}));
   if (!resp.ok) {
     throw new Error(data.detail || data.message || `HTTP ${resp.status}`);

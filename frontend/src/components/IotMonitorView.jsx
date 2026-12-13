@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import mqtt from "mqtt";
 import { Radio, Volume2, VolumeX, Cpu, Wifi, Shield } from "lucide-react";
-import { apiFetch, formatWibTime } from "../api";
+import { apiFetch, formatWibTime, WS_BASE_URL } from "../api";
 
 export default function IotMonitorView({ statusData }) {
   const [devices, setDevices] = useState([]);
@@ -23,8 +23,7 @@ export default function IotMonitorView({ statusData }) {
   }, [statusData?.simulation?.event_id]);
 
   useEffect(() => {
-    const proto = window.location.protocol === "https:" ? "wss" : "ws";
-    const brokerUrl = `${proto}://${window.location.host}/mqtt`;
+    const brokerUrl = `${WS_BASE_URL}/mqtt`;
     const client = mqtt.connect(brokerUrl, { reconnectPeriod: 4000 });
 
     client.on("connect", () => {

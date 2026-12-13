@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Map, Database, Radio, Cpu, BookOpen } from "lucide-react";
-import { apiFetch, formatWibTime, OFFICIAL_ATTRIBUTION_TEXT, OFFICIAL_DISCLAIMER_TEXT } from "./api";
+import { apiFetch, formatWibTime, OFFICIAL_ATTRIBUTION_TEXT, OFFICIAL_DISCLAIMER_TEXT, WS_BASE_URL } from "./api";
 import BrandLogo from "./components/BrandLogo";
 import { SimulationOverrideBar } from "./components/ComplianceBanner";
 import MapView from "./components/MapView";
@@ -42,8 +42,7 @@ export default function App() {
     fetchStatus();
     const timer = setInterval(fetchStatus, 30000);
 
-    const proto = window.location.protocol === "https:" ? "wss" : "ws";
-    const ws = new WebSocket(`${proto}://${window.location.host}/ws/updates`);
+    const ws = new WebSocket(`${WS_BASE_URL}/ws/updates`);
     ws.onmessage = () => {
       fetchStatus();
     };

@@ -1,0 +1,88 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: siagalawu-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-simpulwarga}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-simpulwarga_postgis_2026}
+      POSTGRES_DB: ${POSTGRES_DB:-simpulwarga_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-simpulwarga} -d ${POSTGRES_DB:-simpulwarga_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - siagalawu_net
+
+  redis:
+    image: redis:7-alpine
+    container_name: siagalawu-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - siagalawu_net
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: siagalawu-mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    networks:
+      - siagalawu_net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: siagalawu-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+    networks:
+      - siagalawu_net
+
+  gateway:
+    image: nginx:1.27-alpine
+    container_name: siagalawu-gateway
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.aws.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+      - mosquitto
+    networks:
+      - siagalawu_net
+
+volumes:
+  postgres_data:
+  redis_data:
+  mosquitto_data:
+  mosquitto_log:
+
+networks:
+  siagalawu_net:
+    driver: bridge
