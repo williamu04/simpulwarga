@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Play, RotateCcw, Lock, LogOut, Send, Radio, UserPlus, MessageSquare, QrCode } from "lucide-react";
 import { apiFetch, formatWibTime } from "../api";
+import BrandLogo from "./BrandLogo";
 
 function CommunityBotQrSvg() {
   return (
@@ -347,7 +348,10 @@ export default function SimulationView({ statusData, user, onAuthSuccess, onLogo
                 /status
               </div>
               <div className="mr-auto max-w-[92%] rounded-xl rounded-tl-none bg-white border border-[#E2DDD3] px-3 py-2 text-[#1E242B] shadow-sm space-y-1">
-                <div className="font-heading font-bold text-[#1B4332]">SimpulWarga • SiagaLawu Bot</div>
+                <div className="flex items-center gap-1.5 font-heading font-bold text-[#1B4332]">
+                  <BrandLogo variant="only" className="h-4 w-4 rounded-none" />
+                  SimpulWarga • SiagaLawu Bot
+                </div>
                 <div>Desa Terdaftar: Gondosuli, Kab. Karanganyar</div>
                 <div className="text-[#525B65]">Sumber: MAGMA Indonesia, PVMBG (Bukan kanal resmi PVMBG)</div>
               </div>
