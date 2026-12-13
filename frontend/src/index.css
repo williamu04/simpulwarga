@@ -2,7 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-brand-primary: #1B4332;
+  --color-brand-primary-hover: #143326;
+  --color-brand-accent: #D95D39;
+  --color-surface-canvas: #F7F5F0;
+  --color-surface-card: #FFFFFF;
+  --color-surface-border: #E2DDD3;
+  --color-ink-primary: #1E242B;
+  --color-ink-muted: #525B65;
+
+  --color-alert-normal: #2D6A4F;
+  --color-alert-waspada: #E9A825;
+  --color-alert-siaga: #E85D04;
+  --color-alert-awas: #9B2226;
+  --color-mode-drill: #3A86FF;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface-canvas);
+    color: var(--color-ink-primary);
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+.civic-card {
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-surface-border);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(27, 67, 50, 0.06);
+}
+
+/* Subtle topographic contour pattern (opacity 0.08 in #1B4332) */
+.topo-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none'%3E%3Cpath d='M-20 40 C 40 10, 90 70, 150 40 C 200 15, 230 55, 260 35' stroke='%231B4332' stroke-opacity='0.08' stroke-width='1.4'/%3E%3Cpath d='M-20 85 C 35 55, 100 115, 160 80 C 205 55, 235 95, 260 75' stroke='%231B4332' stroke-opacity='0.08' stroke-width='1.4'/%3E%3Cpath d='M-20 130 C 50 105, 85 160, 145 125 C 195 98, 225 140, 260 120' stroke='%231B4332' stroke-opacity='0.08' stroke-width='1.4'/%3E%3Cpath d='M-20 175 C 45 150, 95 205, 155 170 C 205 145, 230 185, 260 165' stroke='%231B4332' stroke-opacity='0.08' stroke-width='1.4'/%3E%3Cpath d='M-20 220 C 40 195, 95 245, 150 215 C 200 190, 230 230, 260 210' stroke='%231B4332' stroke-opacity='0.08' stroke-width='1.4'/%3E%3Cellipse cx='120' cy='110' rx='54' ry='30' stroke='%231B4332' stroke-opacity='0.08' stroke-width='1.2'/%3E%3Cellipse cx='120' cy='110' rx='28' ry='14' stroke='%231B4332' stroke-opacity='0.08' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
 .leaflet-container {
-  font-family: inherit;
+  font-family: 'Inter', sans-serif;
   z-index: 1;
+}
+
+@keyframes evacDashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.evac-route-animated {
+  animation: evacDashFlow 1.4s linear infinite;
+}
+
+@keyframes audioWave {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.audio-wave-bar {
+  animation: audioWave 0.65s ease-in-out infinite;
+  transform-origin: bottom;
 }

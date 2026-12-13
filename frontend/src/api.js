@@ -18,19 +18,56 @@ export async function apiFetch(path, options = {}) {
 export function formatWibTime(isoString) {
   if (!isoString) return "Belum tersedia";
   try {
-    return new Date(isoString).toLocaleString("id-ID", {
+    const formatted = new Date(isoString).toLocaleString("id-ID", {
       timeZone: "Asia/Jakarta",
-      dateStyle: "medium",
-      timeStyle: "medium",
-    }) + " WIB";
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
+    return `${formatted.replace(".", ":")} WIB`;
   } catch {
     return isoString;
   }
 }
 
 export const LEVEL_BADGES = {
-  1: { label: "Level I (Normal)", bg: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40", dot: "bg-emerald-400" },
-  2: { label: "Level II (Waspada)", bg: "bg-amber-500/20 text-amber-300 border-amber-500/40", dot: "bg-amber-400" },
-  3: { label: "Level III (Siaga)", bg: "bg-orange-500/20 text-orange-300 border-orange-500/40", dot: "bg-orange-400" },
-  4: { label: "Level IV (Awas)", bg: "bg-rose-500/20 text-rose-300 border-rose-500/40", dot: "bg-rose-500" },
+  1: {
+    label: "Level I (Normal)",
+    short: "NORMAL",
+    hex: "#2D6A4F",
+    bg: "bg-[#ECFDF5] text-[#1B4332] border-[#2D6A4F]/40",
+    solid: "bg-[#2D6A4F] text-white",
+    dot: "bg-[#2D6A4F]",
+  },
+  2: {
+    label: "Level II (Waspada)",
+    short: "WASPADA",
+    hex: "#E9A825",
+    bg: "bg-[#FFFBEB] text-[#78350F] border-[#E9A825]/60",
+    solid: "bg-[#E9A825] text-[#1E242B]",
+    dot: "bg-[#E9A825]",
+  },
+  3: {
+    label: "Level III (Siaga)",
+    short: "SIAGA",
+    hex: "#E85D04",
+    bg: "bg-[#FFF7ED] text-[#9A3412] border-[#E85D04]/50",
+    solid: "bg-[#E85D04] text-white",
+    dot: "bg-[#E85D04]",
+  },
+  4: {
+    label: "Level IV (Awas)",
+    short: "AWAS",
+    hex: "#9B2226",
+    bg: "bg-[#FEF2F2] text-[#9B2226] border-[#9B2226]/50",
+    solid: "bg-[#9B2226] text-white",
+    dot: "bg-[#9B2226]",
+  },
 };
+
+export const OFFICIAL_ATTRIBUTION_TEXT = "Sumber Data: MAGMA Indonesia, PVMBG - Badan Geologi";
+export const OFFICIAL_DISCLAIMER_TEXT =
+  "Aplikasi ini merupakan platform pendukung kesiapsiagaan komunitas dan bukan kanal peringatan resmi PVMBG.";
