@@ -125,9 +125,9 @@ export default function MagmaFeedView({ statusData }) {
               <Activity className="h-4 w-4 text-cyan-400" /> Analisis Geologi Gempa Bumi Terkini
             </h3>
             <div className="text-xs text-slate-300 space-y-1">
-              <div className="font-semibold text-white">{eq.title || eq.area || "Gempa Bumi Indonesia"}</div>
-              <div>Magnitudo: {eq.magnitude || "-"} • Kedalaman: {eq.depth || "-"}</div>
-              <div className="text-slate-400">{eq.local_datetime || formatWibTime(liveFeeds?.earthquake_latest?.fetched_at)}</div>
+              <div className="font-semibold text-white">{eq.judul || "Gempa Bumi Indonesia"}</div>
+              <div>Magnitudo: M {eq.magnitude || "-"} • Kedalaman: {eq.kedalaman || "-"} km • Lokasi: {eq.lokasi || "-"}</div>
+              <div className="text-slate-400">{eq.local_datetime} {eq.time_zone}</div>
             </div>
           </div>
         )}

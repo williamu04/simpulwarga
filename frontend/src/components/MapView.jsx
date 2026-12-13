@@ -52,7 +52,7 @@ export default function MapView({ statusData }) {
     try {
       const res = await apiFetch(`/api/geohazard/check?lat=${lat}&lng=${lng}`);
       setEvacResult(res.lawu_evacuation);
-      setGeohazardPoint(res.magma_geohazard?.data || null);
+      setGeohazardPoint(res.magma_geohazard?.data?.data || res.magma_geohazard?.data || null);
     } catch (err) {
       setErrorMsg(err.message);
     } finally {

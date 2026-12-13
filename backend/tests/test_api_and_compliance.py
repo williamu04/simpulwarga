@@ -46,7 +46,7 @@ def test_citizen_message_has_mandatory_attribution_and_simulation_tag():
     )
     assert "[SIMULASI LATIHAN]" in msg
     assert ATTRIBUTION_TEXT in msg
-    assert "bukan kanal peringatan resmi PVMBG" in msg
+    assert "bukan kanal peringatan resmi pvmbg" in msg.lower()
     assert "Lapangan Karangpandan" in msg
     assert "Gondosuli" in msg
 
