@@ -166,8 +166,8 @@ export default function MapView({
         method: "POST",
         body: JSON.stringify({ username: loginUser, password: loginPass }),
       });
-      localStorage.setItem("simpulwarga_jwt", res.access_token);
-      localStorage.setItem("simpulwarga_user", JSON.stringify(res.user));
+      localStorage.setItem("siagalawu_jwt", res.access_token);
+      localStorage.setItem("siagalawu_user", JSON.stringify(res.user));
       onAuthSuccess(res.user);
       setShowQuickAuth(false);
     } catch (err) {
@@ -277,7 +277,7 @@ export default function MapView({
 
           <div className="rounded-xl bg-[#F7F5F0] border border-[#E2DDD3] p-3 text-xs space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-heading font-semibold text-[#1B4332]">Status Resmi MAGMA:</span>
+              <span className="font-heading font-semibold text-[#1B4332]">Status Gunung Api:</span>
               <span className="font-mono text-[11px] text-[#525B65] whitespace-nowrap">
                 {formatWibTime(official.fetched_at)}
               </span>
@@ -368,7 +368,7 @@ export default function MapView({
           )}
           {loadingRoute && (
             <div className="text-xs font-mono text-[#1B4332]">
-              Menghitung rute aman PostGIS & geohazard MAGMA...
+              Mencari jalur evakuasi terdekat...
             </div>
           )}
 
@@ -392,7 +392,7 @@ export default function MapView({
                 {geohazardPoint && (
                   <div className="mt-1.5 pt-1.5 border-t border-[#E2DDD3] text-[11px] text-[#1E242B] space-y-0.5">
                     <div className="font-heading font-semibold text-[#1B4332]">
-                      Geohazard MAGMA:
+                      Kondisi Bahaya Wilayah:
                     </div>
                     <div>• Gerakan Tanah: {geohazardPoint.ground_movement?.unsur || "Tidak terpetakan"}</div>
                     <div>• Gempa Bumi: {geohazardPoint.earthquake?.kelas || "Tidak terpetakan"}</div>
@@ -459,7 +459,7 @@ export default function MapView({
               Kontrol Mode & IoT Desa
             </h3>
             <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#F7F5F0] border border-[#E2DDD3] text-[#1E242B] whitespace-nowrap shrink-0">
-              {isSim ? "DRILL AKTIF" : "LIVE MAGMA"}
+              {isSim ? "SIMULASI" : "RESMI"}
             </span>
           </div>
 
@@ -518,7 +518,7 @@ export default function MapView({
                 type="submit"
                 className="w-full min-h-[44px] rounded-lg bg-[#1B4332] font-heading font-bold text-white"
               >
-                Masuk & Aktifkan Drill
+                Masuk &amp; Jalankan Simulasi
               </button>
             </form>
           )}
@@ -532,7 +532,7 @@ export default function MapView({
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#9CA3AF]">
                 <Cpu className="h-3.5 w-3.5 text-[#D95D39] shrink-0" />
-                <span>NODE IOT DESA</span>
+                <span>PERANGKAT POSKO</span>
               </div>
               <div className="font-mono text-xs text-[#A7F3D0] truncate mt-0.5">
                 {simPayload?.lcd_line1 || (isSim ? "[SIM] SIAGA AKTIF" : "LAWU NORMAL LV.1")} •{" "}
@@ -573,7 +573,7 @@ export default function MapView({
               ["Zona KRB (I / II / III)", showKrb, setShowKrb],
               ["Batas 14 Desa Lereng", showVillages, setShowVillages],
               ["Jalur Evakuasi Aman", showRoutes, setShowRoutes],
-              ["Node IoT Desa", showIot, setShowIot],
+              ["Perangkat Posko Desa", showIot, setShowIot],
               ["Overlay WMS PVMBG", showWms, setShowWms],
             ].map(([label, val, setter]) => (
               <label

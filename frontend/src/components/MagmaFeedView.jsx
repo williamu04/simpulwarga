@@ -38,10 +38,10 @@ export default function MagmaFeedView({ statusData }) {
       <div className="civic-card p-4 sm:p-5 topo-bg flex flex-wrap items-center justify-between gap-3">
         <div className="max-w-prose min-w-0">
           <h2 className="font-heading text-base sm:text-lg font-bold text-[#1B4332]">
-            Data Resmi MAGMA Open API v2
+            Pemantauan Gunung Api &amp; Geologi
           </h2>
           <p className="text-xs text-[#525B65]">
-            Status gunung api, VAR, VEN, VONA, dan analisis geohazard diambil via proxy server-side tanpa modifikasi.
+            Informasi resmi gunung api, letusan, dan gerakan tanah dari MAGMA Indonesia, PVMBG.
           </p>
         </div>
         <button
@@ -50,7 +50,7 @@ export default function MagmaFeedView({ statusData }) {
           className="min-h-[44px] inline-flex items-center gap-2 rounded-[12px] bg-[#1B4332] px-4 py-2 font-heading text-xs font-bold text-white hover:bg-[#143326] disabled:opacity-50 transition whitespace-nowrap shrink-0"
         >
           <RefreshCw className={`h-3.5 w-3.5 shrink-0 ${loading ? "animate-spin" : ""}`} />
-          <span>Segarkan Cache</span>
+          <span>Muat Ulang</span>
         </button>
       </div>
 

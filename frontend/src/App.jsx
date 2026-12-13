@@ -22,7 +22,7 @@ export default function App() {
   const [statusData, setStatusData] = useState(null);
   const [user, setUser] = useState(() => {
     try {
-      const raw = localStorage.getItem("simpulwarga_user");
+      const raw = localStorage.getItem("siagalawu_user");
       return raw ? JSON.parse(raw) : null;
     } catch {
       return null;
@@ -63,8 +63,8 @@ export default function App() {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("simpulwarga_jwt");
-    localStorage.removeItem("simpulwarga_user");
+    localStorage.removeItem("siagalawu_jwt");
+    localStorage.removeItem("siagalawu_user");
     setUser(null);
   };
 
@@ -85,14 +85,14 @@ export default function App() {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="font-heading text-base sm:text-xl font-bold tracking-tight text-[#1B4332] whitespace-nowrap">
-                  SimpulWarga
+                  SIAGA LAWU
                 </h1>
                 <span className="inline-flex items-center rounded-full bg-[#1B4332]/10 border border-[#1B4332]/20 px-2.5 py-0.5 font-heading text-[10px] sm:text-[11px] font-bold tracking-wide text-[#1B4332] whitespace-nowrap shrink-0">
-                  SIAGA LAWU • Karanganyar – Magetan
+                  Karanganyar – Magetan
                 </span>
               </div>
               <p className="text-[11px] sm:text-xs text-[#525B65] truncate">
-                Peringatan Dini & Evakuasi Spasial Gunung Lawu
+                Peringatan Dini & Evakuasi Gunung Lawu
               </p>
             </div>
           </div>
@@ -156,7 +156,7 @@ export default function App() {
       <footer className="border-t border-[#E2DDD3] bg-white py-3.5 px-3 sm:px-5 text-[11px] text-[#525B65]">
         <div className="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
           <span>
-            <strong className="text-[#1B4332]">SimpulWarga • SIAGA LAWU</strong> — Tim Semar Muda (UNS)
+            <strong className="text-[#1B4332]">SIAGA LAWU</strong> — Tim Semar Muda (UNS)
           </span>
           <span>
             {OFFICIAL_ATTRIBUTION_TEXT} • {OFFICIAL_DISCLAIMER_TEXT}

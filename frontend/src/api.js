@@ -1,5 +1,5 @@
 export async function apiFetch(path, options = {}) {
-  const token = localStorage.getItem("simpulwarga_jwt");
+  const token = localStorage.getItem("siagalawu_jwt");
   const headers = {
     "Content-Type": "application/json",
     ...(options.headers || {}),
@@ -68,6 +68,6 @@ export const LEVEL_BADGES = {
   },
 };
 
-export const OFFICIAL_ATTRIBUTION_TEXT = "Sumber Data: MAGMA Indonesia, PVMBG - Badan Geologi";
+export const OFFICIAL_ATTRIBUTION_TEXT = "MAGMA Indonesia, PVMBG";
 export const OFFICIAL_DISCLAIMER_TEXT =
-  "Aplikasi ini merupakan platform pendukung kesiapsiagaan komunitas dan bukan kanal peringatan resmi PVMBG.";
+  "Platform pendukung kesiapsiagaan warga — bukan kanal peringatan resmi PVMBG.";

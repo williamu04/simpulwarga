@@ -6,7 +6,7 @@ import { apiFetch, formatWibTime } from "../api";
 export default function IotMonitorView({ statusData }) {
   const [devices, setDevices] = useState([]);
   const [mqttConnected, setMqttConnected] = useState(false);
-  const [mqttStatusLabel, setMqttStatusLabel] = useState("CONNECTING • siagalawu/alert/broadcast");
+  const [mqttStatusLabel, setMqttStatusLabel] = useState("Menghubungkan...");
   const [latestPayload, setLatestPayload] = useState(null);
   const [audioEnabled, setAudioEnabled] = useState(false);
   const audioTimerRef = useRef(null);
@@ -29,7 +29,7 @@ export default function IotMonitorView({ statusData }) {
 
     client.on("connect", () => {
       setMqttConnected(true);
-      setMqttStatusLabel("CONNECTED • siagalawu/alert/broadcast");
+      setMqttStatusLabel("Terhubung");
       client.subscribe("siagalawu/alert/broadcast");
     });
 
@@ -44,7 +44,7 @@ export default function IotMonitorView({ statusData }) {
 
     client.on("error", () => {
       setMqttConnected(false);
-      setMqttStatusLabel("REST FALLBACK • siagalawu/alert/broadcast");
+      setMqttStatusLabel("Mode Siaga");
     });
 
     return () => {
@@ -120,7 +120,7 @@ export default function IotMonitorView({ statusData }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 font-heading text-sm font-bold text-[#1B4332]">
             <Cpu className="h-5 w-5 text-[#D95D39] shrink-0" />
-            Virtual IoT Node (ESP32)
+            Simulator Perangkat Posko (ESP32)
           </div>
           <span
             className={`max-w-full inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium whitespace-nowrap truncate ${
@@ -146,14 +146,14 @@ export default function IotMonitorView({ statusData }) {
                 <Shield className="h-3 w-3 text-[#2D6A4F] shrink-0" /> UNIT POSKO • IP66
               </div>
               <div className="font-mono text-xs text-white mt-0.5 whitespace-nowrap">
-                {isSim ? "MODE: DRILL SIMULASI" : "MODE: RESMI MAGMA"}
+                {isSim ? "MODE: SIMULASI" : "MODE: RESMI"}
               </div>
             </div>
 
             <div className="flex items-center gap-2.5 shrink-0">
               {isSim && (
                 <span className="rounded bg-[#3A86FF] px-2 py-0.5 font-mono text-[10px] font-bold text-white whitespace-nowrap">
-                  DRILL
+                  SIMULASI
                 </span>
               )}
               <div className="flex flex-col items-center gap-1">
@@ -219,7 +219,7 @@ export default function IotMonitorView({ statusData }) {
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2DDD3] pb-3">
           <h3 className="font-heading text-sm font-bold text-[#1B4332] flex items-center gap-2">
             <Radio className="h-4 w-4 text-[#2D6A4F] shrink-0" />
-            Jaringan Node EWS Desa & Sekolah
+            Daftar Perangkat Posko Desa &amp; Sekolah
           </h3>
           <span className="font-mono text-xs text-[#525B65] whitespace-nowrap shrink-0">
             {devices.length} Unit Aktif

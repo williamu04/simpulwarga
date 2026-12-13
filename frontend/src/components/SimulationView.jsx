@@ -73,8 +73,8 @@ export default function SimulationView({ statusData, user, onAuthSuccess, onLogo
         method: "POST",
         body: JSON.stringify({ username, password }),
       });
-      localStorage.setItem("simpulwarga_jwt", res.access_token);
-      localStorage.setItem("simpulwarga_user", JSON.stringify(res.user));
+      localStorage.setItem("siagalawu_jwt", res.access_token);
+      localStorage.setItem("siagalawu_user", JSON.stringify(res.user));
       onAuthSuccess(res.user);
     } catch (err) {
       setAuthError(err.message);
@@ -161,10 +161,10 @@ export default function SimulationView({ statusData, user, onAuthSuccess, onLogo
           <form onSubmit={handleLogin} className="civic-card p-5 space-y-4">
             <div className="flex items-center gap-2 font-heading text-sm font-bold text-[#1B4332]">
               <Lock className="h-4 w-4 text-[#D95D39] shrink-0" />
-              Login Admin Drill (JWT)
+              Masuk Petugas Desa / Sekolah / BPBD
             </div>
             <p className="text-xs text-[#525B65]">
-              Simulasi latihan dilindungi autentikasi JWT agar tidak disalahgunakan.
+              Khusus petugas desa, sekolah, atau BPBD terverifikasi.
             </p>
             {authError && (
               <div className="rounded-lg bg-[#FEF2F2] border border-[#9B2226]/30 p-2.5 text-xs text-[#9B2226]">
@@ -190,10 +190,10 @@ export default function SimulationView({ statusData, user, onAuthSuccess, onLogo
               type="submit"
               className="w-full min-h-[44px] rounded-[12px] bg-[#1B4332] py-2.5 font-heading text-xs font-bold text-white hover:bg-[#143326] transition"
             >
-              Masuk Panel Simulasi
+              Masuk
             </button>
             <div className="rounded-xl bg-[#F7F5F0] border border-[#E2DDD3] p-3 text-[11px] text-[#525B65] space-y-1">
-              <div className="font-heading font-bold text-[#1B4332]">Akun Demo Pengujian Juri:</div>
+              <div className="font-heading font-bold text-[#1B4332]">Akun Demo:</div>
               <div>
                 • BPBD: <code className="font-mono text-[#1E242B]">bpbd_lawu</code> /{" "}
                 <code className="font-mono text-[#1E242B]">bpbdlawu2026</code>
@@ -213,7 +213,7 @@ export default function SimulationView({ statusData, user, onAuthSuccess, onLogo
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0">
                 <div className="font-mono text-[11px] text-[#3A86FF] font-bold uppercase whitespace-nowrap">
-                  PANEL LATIHAN TERISOLASI
+                  MODE SIMULASI LATIHAN
                 </div>
                 <div className="font-heading text-sm font-bold text-[#1E242B] truncate">
                   {user.display_name} ({user.role})
@@ -280,7 +280,7 @@ export default function SimulationView({ statusData, user, onAuthSuccess, onLogo
                   onChange={(e) => setTargetVillageBps(e.target.value)}
                   className="w-full min-h-[44px] rounded-[12px] border border-[#E2DDD3] bg-[#F7F5F0] px-3 py-2 text-[#1E242B]"
                 >
-                  <option value="">Otomatis berdasarkan Zona KRB PostGIS</option>
+                  <option value="">Otomatis berdasarkan Zona Bahaya</option>
                   {villages.map((v) => (
                     <option key={v.bps_code} value={v.bps_code}>
                       Desa {v.name} — {v.regency}
@@ -310,10 +310,10 @@ export default function SimulationView({ statusData, user, onAuthSuccess, onLogo
 
             {simResult && (
               <div className="rounded-xl bg-[#ECFDF5] border border-[#2D6A4F]/40 p-3 text-xs text-[#1B4332] space-y-1">
-                <div className="font-heading font-bold">Simulasi Terisolasi Aktif!</div>
+                <div className="font-heading font-bold">Simulasi Latihan Aktif</div>
                 <div className="font-mono text-[11px]">
-                  {simResult.affected_villages?.length || 0} desa • MQTT:{" "}
-                  {simResult.mqtt_published ? "TERKIRIM" : "GAGAL"} • Log: {simResult.dispatch_count}
+                  {simResult.affected_villages?.length || 0} desa • Perangkat Posko:{" "}
+                  {simResult.mqtt_published ? "Terkirim" : "Gagal"} • Notifikasi: {simResult.dispatch_count}
                 </div>
               </div>
             )}
@@ -377,10 +377,10 @@ export default function SimulationView({ statusData, user, onAuthSuccess, onLogo
               <div className="mr-auto max-w-[95%] rounded-xl rounded-tl-none bg-white border border-[#E2DDD3] px-3 py-2 text-[#1E242B] shadow-sm space-y-1">
                 <div className="flex items-center gap-1.5 font-heading font-bold text-[#1B4332]">
                   <BrandLogo variant="only" className="h-4 w-4 rounded-none" />
-                  SimpulWarga • SiagaLawu Bot
+                  SiagaLawu Bot
                 </div>
                 <div className="whitespace-pre-line break-words">
-                  {botTestReply || "Desa Terdaftar: Gondosuli, Kab. Karanganyar\nSumber: MAGMA Indonesia, PVMBG (Bukan kanal resmi PVMBG)"}
+                  {botTestReply || "Desa Terdaftar: Gondosuli, Kab. Karanganyar\nMAGMA Indonesia, PVMBG • Bukan kanal resmi PVMBG"}
                 </div>
               </div>
             </div>
@@ -405,8 +405,8 @@ export default function SimulationView({ statusData, user, onAuthSuccess, onLogo
               onChange={(e) => setSubPlatform(e.target.value)}
               className="min-h-[44px] rounded-lg border border-[#E2DDD3] bg-[#F7F5F0] px-3 py-2 text-[#1E242B]"
             >
-              <option value="WA">WhatsApp Adapter</option>
-              <option value="TG">Telegram Bot</option>
+              <option value="WA">WhatsApp</option>
+              <option value="TG">Telegram</option>
             </select>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -444,20 +444,20 @@ export default function SimulationView({ statusData, user, onAuthSuccess, onLogo
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2DDD3] pb-3">
           <h3 className="font-heading text-sm font-bold text-[#1B4332] flex items-center gap-2">
             <Send className="h-4 w-4 text-[#D95D39] shrink-0" />
-            Log Diseminasi Multi-Kanal
+            Riwayat Pengiriman Peringatan
           </h3>
           <button
             onClick={loadLogs}
             className="min-h-[44px] px-3 rounded-lg bg-[#F7F5F0] border border-[#E2DDD3] font-heading text-xs font-semibold text-[#1B4332] hover:bg-[#E2DDD3]/60 whitespace-nowrap"
           >
-            Segarkan Log
+            Muat Ulang
           </button>
         </div>
 
         <div className="space-y-3 max-h-[680px] overflow-y-auto pr-1">
           {logs.dispatches.length === 0 ? (
             <div className="rounded-xl border border-dashed border-[#E2DDD3] bg-[#F7F5F0] p-8 text-center text-xs text-[#525B65]">
-              Belum ada log diseminasi. Login dan jalankan simulasi untuk menguji pengiriman serentak ke MQTT, Telegram, dan WhatsApp Adapter.
+              Belum ada peringatan terkirim. Masuk dan jalankan simulasi untuk menguji notifikasi Telegram, WhatsApp, dan perangkat posko.
             </div>
           ) : (
             logs.dispatches.map((d) => (

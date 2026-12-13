@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { AlertTriangle, ShieldAlert, Clock, CheckCircle2, FileText, ChevronDown, ChevronUp } from "lucide-react";
+import { AlertTriangle, ShieldAlert, Clock, FileText, ChevronDown, ChevronUp } from "lucide-react";
 import {
   formatWibTime,
   OFFICIAL_ATTRIBUTION_TEXT,
@@ -58,16 +58,11 @@ export default function ComplianceBanner({ statusData, showRecommendation = fals
             <ShieldAlert className="h-3.5 w-3.5 text-[#E9A825] shrink-0" />
             <span>{OFFICIAL_ATTRIBUTION_TEXT}</span>
           </span>
-          <span
-            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium whitespace-nowrap shrink-0 ${
-              isStale
-                ? "bg-[#FEF2F2] text-[#9B2226] border-[#9B2226]/30"
-                : "bg-[#ECFDF5] text-[#2D6A4F] border-[#2D6A4F]/30"
-            }`}
-          >
-            <CheckCircle2 className="h-3 w-3 shrink-0" />
-            {isStale ? "CACHE KEDALUWARSA" : "CACHE SEGAR"}
-          </span>
+          {isStale && (
+            <span className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium whitespace-nowrap shrink-0 bg-[#FEF2F2] text-[#9B2226] border-[#9B2226]/30">
+              Data Tertunda
+            </span>
+          )}
         </div>
 
         <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#525B65] whitespace-nowrap shrink-0">
@@ -104,7 +99,7 @@ export default function ComplianceBanner({ statusData, showRecommendation = fals
       )}
 
       <p className="text-[11px] text-[#525B65] border-t border-[#E2DDD3] pt-2 leading-relaxed">
-        <strong className="text-[#1E242B]">Disclaimer:</strong> {OFFICIAL_DISCLAIMER_TEXT}
+        {OFFICIAL_DISCLAIMER_TEXT}
       </p>
     </section>
   );

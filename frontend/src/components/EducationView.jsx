@@ -36,7 +36,7 @@ export default function EducationView() {
   const [modules, setModules] = useState([]);
   const [checkedItems, setCheckedItems] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("simpulwarga_tas_siaga") || "{}");
+      return JSON.parse(localStorage.getItem("siagalawu_tas_siaga") || "{}");
     } catch {
       return {};
     }
@@ -53,7 +53,7 @@ export default function EducationView() {
   const toggleItem = (id) => {
     const next = { ...checkedItems, [id]: !checkedItems[id] };
     setCheckedItems(next);
-    localStorage.setItem("simpulwarga_tas_siaga", JSON.stringify(next));
+    localStorage.setItem("siagalawu_tas_siaga", JSON.stringify(next));
   };
 
   const tasModule = modules.find((m) => m.category === "TAS_SIAGA");
